@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What I Changed in My Event Proposals | Michal Kaye</title>
+  <meta name="description" content="A short walkthrough of a real event proposal. What I used to include, where the work grew, and what I changed. For event planners who already book paid clients." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="What I Changed in My Event Proposals" />
+  <meta property="og:description" content="A short walkthrough of a real proposal. What used to be in it, where the work grew, and what I changed." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Instrument+Sans:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --font-title: "Instrument Serif", Georgia, serif;
+      --font-body: "Instrument Sans", system-ui, sans-serif;
+      --font-ui: "Instrument Sans", system-ui, sans-serif;
+
+      --bg: #FBF2E6;
+      --surface: #ffffff;
+      --surface-2: #F8CFD2;
+      --ink: #1F4E8C;
+      --ink-soft: #3B6DA8;
+      --line: #7FD8D0;
+      --brand: #E61E73;
+      --brand-ink: #ffffff;
+      --accent: #DDE88A;
+      --headline: #1F4E8C;
+      --ring: rgba(230, 30, 115, 0.45);
+      --shadow: 0 24px 60px rgba(31, 78, 140, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0F1B2D;
+      --surface: #16243A;
+      --surface-2: #1E3050;
+      --ink: #FBF2E6;
+      --ink-soft: #D4C8B8;
+      --line: #2C4A66;
+      --brand: #E61E73;
+      --brand-ink: #ffffff;
+      --accent: #DDE88A;
+      --headline: #7BB8E8;
+      --ring: rgba(230, 30, 115, 0.55);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .wrap { width: min(1080px, 92vw); margin: 0 auto; }
+
+    h1, h2, h3 { font-family: var(--font-title); font-weight: 400; line-height: 1.1; }
+
+    a { color: var(--brand); }
+
+    :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 6px; }
+
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: var(--font-title); font-size: 24px; font-weight: 400; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+    .logo-badge { width: 36px; height: 36px; border-radius: 50%; }
+    .theme-toggle {
+      font-family: var(--font-ui); font-weight: 600; font-size: 14px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); color: var(--ink); cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.05s ease;
+    }
+    .theme-toggle:hover { border-color: var(--brand); }
+    .theme-toggle:active { transform: translateY(1px); }
+    .theme-toggle .moon { display: none; }
+    [data-theme="dark"] .theme-toggle .sun { display: none; }
+    [data-theme="dark"] .theme-toggle .moon { display: inline; }
+
+    .hero { padding: 128px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: start; }
+
+    .trust-bar {
+      display: inline-flex; align-items: center; gap: 12px; max-width: 100%;
+      padding: 7px 18px 7px 7px; background: #ffffff;
+      border-radius: 999px; box-shadow: 0 4px 18px rgba(31, 78, 140, .12);
+    }
+    .trust-bar img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .trust-bar .who { font-family: var(--font-ui); font-size: 15px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .trust-bar .who strong { color: #1F4E8C; font-weight: 700; }
+    .trust-bar .who .dot { color: #3B6DA8; margin: 0 6px; }
+    .trust-bar .who .handle { color: #3B6DA8; }
+
+    .eyebrow { font-family: var(--font-ui); text-transform: uppercase; letter-spacing: 0.22em; font-size: 12px; font-weight: 700; color: var(--brand); margin: 26px 0 12px; }
+    .hero h1 { font-size: clamp(40px, 6vw, 62px); color: var(--headline); }
+    .hero .subhead { font-size: 19px; color: var(--ink-soft); margin: 18px 0 22px; max-width: 36ch; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .pill { font-family: var(--font-ui); font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+
+    .benefits { list-style: none; display: grid; gap: 12px; }
+    .benefits li { position: relative; padding-left: 32px; color: var(--ink); }
+    .benefits li::before { content: "\2713"; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; background: var(--accent); color: #1F4E8C; border-radius: 50%; font-size: 13px; font-weight: 700; }
+
+    .form-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px; box-shadow: var(--shadow); position: sticky; top: 88px; }
+    .form-card h2 { font-size: 28px; color: var(--headline); }
+    .form-card .hint { font-family: var(--font-ui); color: var(--ink-soft); font-size: 14px; margin: 6px 0 20px; }
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-family: var(--font-ui); font-size: 13px; font-weight: 600; color: var(--ink-soft); margin-bottom: 6px; }
+    .field input { width: 100%; font-family: var(--font-body); font-size: 16px; padding: 13px 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 11px; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .field input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--ring); }
+    .field .error-text { display: none; font-family: var(--font-ui); font-size: 12px; color: #c0392b; margin-top: 5px; }
+    .field.invalid input { border-color: #c0392b; }
+    .field.invalid .error-text { display: block; }
+
+    .submit-btn { width: 100%; font-family: var(--font-ui); font-weight: 700; font-size: 16px; padding: 15px; margin-top: 6px; color: var(--brand-ink); background: #D81C6D; border: none; border-radius: 11px; cursor: pointer; transition: filter 0.2s ease, transform 0.05s ease; }
+    .submit-btn:hover { filter: brightness(1.06); }
+    .submit-btn:active { transform: translateY(1px); }
+    .submit-btn[disabled] { opacity: 0.6; cursor: progress; }
+
+    .micro-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 16px; font-family: var(--font-ui); font-size: 12px; color: var(--ink-soft); }
+    .micro-trust span { display: inline-flex; align-items: center; gap: 5px; }
+
+    .form-success { display: none; text-align: center; padding: 12px 0; }
+    .form-card.done .form-body { display: none; }
+    .form-card.done .form-success { display: block; }
+    .form-success .check { width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%; background: var(--accent); color: #1F4E8C; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+    .form-success h2 { color: var(--headline); }
+    .form-success p { font-family: var(--font-ui); color: var(--ink-soft); margin-top: 8px; }
+    .form-success .guide-link { display: inline-block; margin-top: 16px; font-family: var(--font-ui); font-weight: 700; font-size: 15px; padding: 12px 24px; border-radius: 999px; background: #D81C6D; color: #ffffff; text-decoration: none; }
+    .form-success .guide-link:hover { filter: brightness(1.06); }
+
+    .section { padding: 64px 0; }
+    .section-title { text-align: center; font-size: clamp(30px, 4vw, 42px); color: var(--headline); margin-bottom: 8px; }
+    .section-lead { text-align: center; font-family: var(--font-ui); color: var(--ink-soft); margin-bottom: 36px; }
+
+    .story-section { max-width: 680px; margin: 0 auto; }
+    .story-section p { font-size: 17px; line-height: 1.8; margin-bottom: 20px; }
+    .story-section p strong { color: var(--headline); }
+
+    .faq { max-width: 760px; margin: 0 auto; }
+    .faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); margin-bottom: 12px; overflow: hidden; }
+    .faq summary { font-family: var(--font-ui); font-weight: 600; font-size: 17px; color: var(--ink); padding: 18px 22px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-size: 22px; color: var(--brand); transition: transform 0.2s ease; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq .answer { padding: 0 22px 20px; color: var(--ink-soft); }
+
+    .final-cta { padding: 32px 0 72px; }
+    .cta-card { background: var(--ink); color: var(--bg); border-radius: 24px; padding: 56px 40px; text-align: center; }
+    [data-theme="dark"] .cta-card { background: var(--surface-2); color: var(--ink); }
+    .cta-card h2 { font-size: clamp(30px, 4.5vw, 46px); }
+    .cta-card p { font-family: var(--font-ui); opacity: 0.85; margin: 12px auto 24px; max-width: 46ch; }
+    .cta-card .cta-btn { font-family: var(--font-ui); font-weight: 700; font-size: 16px; display: inline-block; padding: 15px 34px; background: #D81C6D; color: var(--brand-ink); border-radius: 999px; text-decoration: none; }
+
+    .footer { border-top: 1px solid var(--line); padding: 28px 0; text-align: center; font-family: var(--font-ui); font-size: 13px; color: var(--ink-soft); }
+    .footer .social { display: flex; justify-content: center; gap: 14px; margin-bottom: 14px; }
+    .footer .social a { display: inline-flex; width: 38px; height: 38px; align-items: center; justify-content: center; border-radius: 50%; color: var(--ink-soft); border: 1px solid var(--line); transition: color .2s ease, border-color .2s ease; }
+    .footer .social a:hover { color: var(--brand); border-color: var(--brand); }
+    .footer .social svg { width: 18px; height: 18px; fill: currentColor; }
+
+    @media (max-width: 820px) {
+      .hero { padding: 104px 0 40px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .form-card { position: static; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="/"><img src="/mk-badge.svg" alt="MK Creative" class="logo-badge" />Michal Kaye</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <span class="sun">&#9788; Light</span>
+        <span class="moon">&#9790; Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="trust-bar">
+            <img src="https://i.imgur.com/QSfI5Pk.jpeg" alt="Photo of Michal Kaye" />
+            <div class="who">
+              <strong>Michal Kaye</strong><span class="dot">&middot;</span><span class="handle">Event planner turned business coach</span>
+            </div>
+          </div>
+
+          <p class="eyebrow">Free Walkthrough</p>
+          <h1>What I Changed in My Event Proposals</h1>
+          <p class="subhead">A short walkthrough of a real proposal. I'll show you what I used to include, where the work grew, and what I changed so the fee made sense.</p>
+
+          <div class="pills">
+            <span class="pill">&#128196; Real proposal example</span>
+            <span class="pill">&#9201; 5-minute read</span>
+            <span class="pill">&#128161; One clear takeaway</span>
+          </div>
+
+          <ul class="benefits">
+            <li>See the before and after of an actual event proposal</li>
+            <li>Spot the moment the work outgrew the original fee</li>
+            <li>Learn what to separate so your price matches the job</li>
+            <li>Walk away with a structure you can use on your next quote</li>
+          </ul>
+        </div>
+
+        <div class="form-card" id="formCard">
+          <div class="form-body" id="formBody">
+            <h2>Get the walkthrough</h2>
+            <p class="hint">Drop your name and email. You'll get instant access to the full proposal breakdown.</p>
+
+            <form id="leadForm" novalidate>
+              <input type="hidden" name="lead_magnet" value="event-proposal-walkthrough" />
+              <input type="hidden" name="segment" value="6b1e586340b19105a7dd31ee" />
+              <div style="position:absolute;left:-9999px" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
+              <input type="hidden" name="_t" value="" />
+
+              <div class="field" id="f-name">
+                <label for="first_name">First name</label>
+                <input type="text" id="first_name" name="first_name" autocomplete="given-name" placeholder="Sarah" required />
+                <p class="error-text">Please enter your first name.</p>
+              </div>
+
+              <div class="field" id="f-email">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+                <p class="error-text">Please enter a valid email.</p>
+              </div>
+
+              <button type="submit" class="submit-btn" id="submitBtn">Send me the walkthrough</button>
+
+              <div class="micro-trust">
+                <span>&#128274; No spam</span>
+                <span>&#8617; Unsubscribe anytime</span>
+                <span>&#9889; Instant access</span>
+              </div>
+            </form>
+          </div>
+
+          <div class="form-success">
+            <div class="check">&#10003;</div>
+            <h2>You're in.</h2>
+            <p>Open the walkthrough below. It's yours to keep.</p>
+            <a class="guide-link" id="deliveryLink" href="https://www.notion.so/435f96051aee815dadebee6b11d180f0" target="_blank" rel="noopener">Open the proposal walkthrough &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="section-title">Why proposals matter more than you think</h2>
+        <p class="section-lead">The proposal is where the fee either makes sense or falls apart.</p>
+        <div class="story-section">
+          <p>Most event planners I work with are great at the event. They can walk into a venue, talk to vendors, manage a timeline, handle a family, and deliver something beautiful.</p>
+          <p>But the proposal? That's where things get quiet. The fee goes out, and sometimes it reflects the work. Sometimes it doesn't. And the gap between what you quoted and what you delivered is where money disappears.</p>
+          <p><strong>I've seen this in my own business and in every planner I coach.</strong> The proposal starts fine. Then the event gets more complex. More calls, more vendors, more revisions. And the original fee just sits there, unchanged.</p>
+          <p>This walkthrough is a look at what I changed and why. Not theory. A real example you can compare to your own proposals.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <h2 class="section-title">Questions?</h2>
+        <p class="section-lead">The honest answers, before you ask.</p>
+        <div class="faq">
+          <details open>
+            <summary>Is this for wedding planners, corporate planners, or both?</summary>
+            <div class="answer">Both. The walkthrough uses a private event as the example, but the proposal structure applies to any event type. If you quote a fee and deliver an event, this is relevant.</div>
+          </details>
+          <details>
+            <summary>I already have proposals that work. Is this still useful?</summary>
+            <div class="answer">Probably, yes. Most planners I work with have proposals that look professional. The issue is usually what's missing, not what's there. This shows you one specific thing to check in your own.</div>
+          </details>
+          <details>
+            <summary>Is this a template I can copy?</summary>
+            <div class="answer">No. It's a walkthrough of what changed and why. You'll walk away understanding how to look at your own proposals differently, not filling in someone else's blanks.</div>
+          </details>
+          <details>
+            <summary>Do you sell my email or spam me?</summary>
+            <div class="answer">Never. You'll get the walkthrough plus the occasional honest note about the business side of event planning. Unsubscribe anytime with one click.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="wrap">
+        <div class="cta-card">
+          <h2>Want someone to look at your proposals with you?</h2>
+          <p>If you can see the gap but aren't sure what to change, book a free call. We'll look at your numbers together.</p>
+          <a class="cta-btn" href="https://www.michalkaye.com/services/let-s-talk-1" target="_blank" rel="noopener">Book a free call</a>
+          <p style="margin-top:16px;opacity:0.7;font-size:14px;">Or explore more at <a href="https://www.michalkaye.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;">michalkaye.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="social">
+        <a href="https://www.instagram.com/itsmichalkaye/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.13 1.38C1.35 2.68.94 3.35.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13.67.66 1.34 1.07 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.7 5.7 0 0 0 2.13-1.38 5.7 5.7 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.7 5.7 0 0 0-1.38-2.13A5.7 5.7 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0z"/><path d="M12 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84M12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4z"/><circle cx="18.41" cy="5.59" r="1.44"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@itsmichalkaye" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82a4.28 4.28 0 0 1-1.05-2.82h-3.2v12.93a2.59 2.59 0 0 1-2.59 2.46 2.59 2.59 0 1 1 .73-5.07V9.97a5.79 5.79 0 0 0-.73-.05 5.78 5.78 0 1 0 5.78 5.78V9.01a7.45 7.45 0 0 0 4.36 1.4V7.2a4.28 4.28 0 0 1-3.3-1.38z"/></svg>
+        </a>
+      </div>
+      &copy; <span id="year"></span> Michal Kaye. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = localStorage.getItem("theme");
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      root.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+
+      var toggle = document.getElementById("themeToggle");
+      toggle.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+        toggle.setAttribute("aria-pressed", String(next === "dark"));
+      });
+    })();
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    (function () {
+      var FORM_ENDPOINT = "/api/subscribe";
+      var form = document.getElementById("leadForm");
+      form.querySelector('[name="_t"]').value = Date.now();
+      var formBody = document.getElementById("formBody");
+      var formCard = document.getElementById("formCard");
+      var submitBtn = document.getElementById("submitBtn");
+
+      function setInvalid(fieldId, invalid) {
+        document.getElementById(fieldId).classList.toggle("invalid", invalid);
+      }
+      function validEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var name = form.first_name.value.trim();
+        var email = form.email.value.trim();
+        var nameBad = name.length === 0;
+        var emailBad = !validEmail(email);
+        setInvalid("f-name", nameBad);
+        setInvalid("f-email", emailBad);
+        if (nameBad || emailBad) return;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending…";
+        try {
+          var payload = Object.fromEntries(new FormData(form));
+          var res = await fetch(FORM_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error("Subscribe failed: " + res.status);
+          formCard.classList.add("done");
+        } catch (err) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send me the walkthrough";
+          alert("Something went wrong. Please try again.");
+          console.error(err);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
